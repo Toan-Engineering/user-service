@@ -56,8 +56,13 @@ export default tseslint.config(
 				{
 					vars: 'all',
 					varsIgnorePattern: '^_',
+
 					args: 'after-used',
 					argsIgnorePattern: '^_',
+
+					caughtErrors: 'all',
+					caughtErrorsIgnorePattern: '^_',
+
 					ignoreRestSiblings: true,
 				},
 			],
@@ -78,7 +83,7 @@ export default tseslint.config(
 					format: ['PascalCase'],
 					custom: {
 						regex: '^I[A-Z]',
-						match: true,
+						match: false,
 					},
 				},
 			],

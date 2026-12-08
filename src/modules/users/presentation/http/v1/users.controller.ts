@@ -1,8 +1,14 @@
-import { Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiResponse, ApiTags } from '@nestjs/swagger';
 
-import { CreateUserCommand, ListUsersQuery } from '@/modules/users/applications';
+import { SwaggerSuccessResponseBodyDto } from '@/libs';
+import {
+	CreateUserCommand,
+	CreateUserRequestDto,
+	ListUsersQuery,
+	UserResponseDto,
+} from '@/modules/users/application';
 
 @ApiTags('Users')
 @Controller({
@@ -21,7 +27,14 @@ export class UsersController {
 	}
 
 	@Post()
-	async createUser(): Promise<string> {
-		return this.commandBus.execute(new CreateUserCommand());
+	@ApiResponse({
+		status: 201,
+		description: 'The user has been successfully created.',
+		type: SwaggerSuccessResponseBodyDto(UserResponseDto),
+	})
+	async createUser(
+		@Body() createUserRequestDto: CreateUserRequestDto,
+	): Promise<UserResponseDto> {
+		return this.commandBus.execute(new CreateUserCommand(createUserRequestDto));
 	}
 }
